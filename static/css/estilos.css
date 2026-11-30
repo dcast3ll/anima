@@ -278,3 +278,47 @@ main {
   font-size: 0.9rem;
   color: var(--rosa);
 }
+
+/* --- Buscador --- */
+
+.buscador-contenedor {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 2rem;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  color: var(--crema);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.buscador::placeholder {
+  color: rgba(244, 232, 208, 0.5);
+}
+
+.buscador:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(244, 184, 211, 0.18);
+}
+
+.sin-resultados {
+  text-align: center;
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--oro);
+  margin-top: 1rem;
+}
+
+.sin-resultados[hidden] {
+  display: none;
+}

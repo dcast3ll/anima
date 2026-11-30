@@ -18,6 +18,11 @@
 
   <main class="contenedor">
     <h2 class="titulo-seccion">Catálogo</h2>
+
+    <div class="buscador-contenedor">
+      <input id="buscador" class="buscador" type="search" placeholder="Buscar por título, director o año…" autocomplete="off" aria-label="Buscar películas">
+    </div>
+
     <ul class="catalogo">
       {% for pelicula in peliculas %}
       <li>
@@ -28,6 +33,10 @@
       </li>
       {% endfor %}
     </ul>
+
+    <p class="sin-resultados" hidden>No hay películas que coincidan con tu búsqueda.</p>
   </main>
+
+  <script src="{{ url_for('static', filename='js/buscador.js') }}" defer></script>
 </body>
 </html>
