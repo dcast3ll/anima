@@ -1,0 +1,142 @@
+[
+  {
+    "titulo": "Ocho y Medio",
+    "titulo_original": "8½",
+    "año": 1963,
+    "director": "Federico Fellini",
+    "pais": "Italia",
+    "idioma": "Italiano",
+    "genero": "Drama",
+    "sinopsis": "Guido Anselmi, un director de cine en plena crisis creativa, se refugia entre recuerdos, sueños y fantasías mientras intenta terminar su próxima película."
+  },
+  {
+    "titulo": "Luces de la Ciudad",
+    "titulo_original": "City Lights",
+    "año": 1931,
+    "director": "Charles Chaplin",
+    "pais": "Estados Unidos",
+    "idioma": "Muda (intertítulos en inglés)",
+    "genero": "Comedia romántica",
+    "sinopsis": "Un vagabundo se enamora de una florista ciega y hace todo lo posible por conseguir el dinero para la operación que le devolvería la vista."
+  },
+  {
+    "titulo": "El Padrino",
+    "titulo_original": "The Godfather",
+    "año": 1972,
+    "director": "Francis Ford Coppola",
+    "pais": "Estados Unidos",
+    "idioma": "Inglés",
+    "genero": "Drama criminal",
+    "sinopsis": "La saga de la familia mafiosa Corleone: el patriarca Vito cede el control del imperio criminal a su hijo menor, Michael, que se transforma en un jefe implacable."
+  },
+  {
+    "titulo": "La Naranja Mecánica",
+    "titulo_original": "A Clockwork Orange",
+    "año": 1971,
+    "director": "Stanley Kubrick",
+    "pais": "Reino Unido",
+    "idioma": "Inglés",
+    "genero": "Ciencia ficción distópica",
+    "sinopsis": "En una Inglaterra futura, Alex DeLarge lidera una banda violenta hasta que es capturado y sometido a un experimento de condicionamiento para eliminar su agresividad."
+  },
+  {
+    "titulo": "Pulp Fiction",
+    "titulo_original": "Pulp Fiction",
+    "año": 1994,
+    "director": "Quentin Tarantino",
+    "pais": "Estados Unidos",
+    "idioma": "Inglés",
+    "genero": "Crimen",
+    "sinopsis": "Historias entrelazadas de gánsteres, boxeadores y ladrones en Los Ángeles, narradas fuera de orden cronológico con diálogos inolvidables."
+  },
+  {
+    "titulo": "La Ventana Indiscreta",
+    "titulo_original": "Rear Window",
+    "año": 1954,
+    "director": "Alfred Hitchcock",
+    "pais": "Estados Unidos",
+    "idioma": "Inglés",
+    "genero": "Suspenso",
+    "sinopsis": "Un fotógrafo con la pierna rota pasa los días observando a sus vecinos por la ventana, hasta que sospecha que uno de ellos ha cometido un asesinato."
+  },
+  {
+    "titulo": "Los 400 Golpes",
+    "titulo_original": "Les Quatre Cents Coups",
+    "año": 1959,
+    "director": "François Truffaut",
+    "pais": "Francia",
+    "idioma": "Francés",
+    "genero": "Drama",
+    "sinopsis": "Antoine Doinel, un niño parisino incomprendido por sus padres y maestros, cae en pequeños delitos y huye hacia el mar. Obra fundacional de la Nouvelle Vague."
+  },
+  {
+    "titulo": "Jules et Jim",
+    "titulo_original": "Jules et Jim",
+    "año": 1962,
+    "director": "François Truffaut",
+    "pais": "Francia",
+    "idioma": "Francés",
+    "genero": "Drama romántico",
+    "sinopsis": "Jules y Jim, dos amigos inseparables, aman a la misma mujer, la impredecible Catherine, en un triángulo que atraviesa años y una guerra mundial."
+  },
+  {
+    "titulo": "Dial M for Murder",
+    "titulo_original": "Dial M for Murder",
+    "año": 1954,
+    "director": "Alfred Hitchcock",
+    "pais": "Estados Unidos",
+    "idioma": "Inglés",
+    "genero": "Suspenso",
+    "sinopsis": "Un ex tenista planea el asesinato perfecto de su esposa infiel, pero el plan falla y ella termina acusada de homicidio. Conocida en español como Crimen perfecto o La llamada fatal."
+  },
+  {
+    "titulo": "Taxi Driver",
+    "titulo_original": "Taxi Driver",
+    "año": 1976,
+    "director": "Martin Scorsese",
+    "pais": "Estados Unidos",
+    "idioma": "Inglés",
+    "genero": "Drama",
+    "sinopsis": "Travis Bickle, un taxista insomne y aislado en el Nueva York de los 70, desciende a la violencia obsesionado con limpiar la ciudad."
+  },
+  {
+    "titulo": "El Séptimo Sello",
+    "titulo_original": "Det sjunde inseglet",
+    "año": 1957,
+    "director": "Ingmar Bergman",
+    "pais": "Suecia",
+    "idioma": "Sueco",
+    "genero": "Drama fantástico",
+    "sinopsis": "Un caballero que regresa de las Cruzadas reta a la Muerte a una partida de ajedrez para ganar tiempo y encontrarle sentido a la vida."
+  },
+  {
+    "titulo": "Umberto D",
+    "titulo_original": "Umberto D.",
+    "año": 1952,
+    "director": "Vittorio De Sica",
+    "pais": "Italia",
+    "idioma": "Italiano",
+    "genero": "Drama neorrealista",
+    "sinopsis": "Un jubilado pobre lucha por no perder su habitación y conservar su dignidad, con su perro Flike como única compañía. Cima del neorrealismo italiano."
+  },
+  {
+    "titulo": "The Shining",
+    "titulo_original": "The Shining",
+    "año": 1980,
+    "director": "Stanley Kubrick",
+    "pais": "Estados Unidos, Reino Unido",
+    "idioma": "Inglés",
+    "genero": "Terror",
+    "sinopsis": "Un escritor acepta cuidar el aislado hotel Overlook durante el invierno con su familia, y la influencia sobrenatural del lugar lo empuja a la locura. Conocida en español como El Resplandor."
+  },
+  {
+    "titulo": "Valor Sentimental",
+    "titulo_original": "Affeksjonsverdi",
+    "año": 2025,
+    "director": "Joachim Trier",
+    "pais": "Noruega",
+    "idioma": "Noruego, inglés",
+    "genero": "Drama",
+    "sinopsis": "Dos hermanas se reencuentran con su padre, un célebre director de cine ausente, cuando él intenta rodar su regreso con una actriz estadounidense."
+  }
+]

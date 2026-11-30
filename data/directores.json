@@ -1,0 +1,68 @@
+[
+  {
+    "nombre": "Federico Fellini",
+    "pais": "Italia",
+    "bio": "Maestro del cine italiano, famoso por mezclar realidad, sueño y memoria. Ganó cuatro Óscar a la mejor película extranjera.",
+    "peliculas_en_catalogo": ["Ocho y Medio"]
+  },
+  {
+    "nombre": "Charles Chaplin",
+    "pais": "Reino Unido",
+    "bio": "Genio del cine mudo y creador del personaje del vagabundo Charlot. Director, actor, guionista y compositor de sus propias películas.",
+    "peliculas_en_catalogo": ["Luces de la Ciudad"]
+  },
+  {
+    "nombre": "Francis Ford Coppola",
+    "pais": "Estados Unidos",
+    "bio": "Figura central del Nuevo Hollywood de los 70, autor de la saga de El Padrino y Apocalypse Now.",
+    "peliculas_en_catalogo": ["El Padrino"]
+  },
+  {
+    "nombre": "Stanley Kubrick",
+    "pais": "Estados Unidos",
+    "bio": "Perfeccionista legendario que revolucionó casi cada género que tocó, de la ciencia ficción al cine bélico.",
+    "peliculas_en_catalogo": ["La Naranja Mecánica", "The Shining"]
+  },
+  {
+    "nombre": "Quentin Tarantino",
+    "pais": "Estados Unidos",
+    "bio": "Director y guionista de narrativa no lineal, diálogos afilados y homenajes constantes al cine de género.",
+    "peliculas_en_catalogo": ["Pulp Fiction"]
+  },
+  {
+    "nombre": "Alfred Hitchcock",
+    "pais": "Reino Unido",
+    "bio": "El maestro del suspenso. Su dominio del montaje y la tensión narrativa sigue siendo manual de estudio del cine.",
+    "peliculas_en_catalogo": ["La Ventana Indiscreta", "Dial M for Murder"]
+  },
+  {
+    "nombre": "François Truffaut",
+    "pais": "Francia",
+    "bio": "Crítico convertido en director y fundador de la Nouvelle Vague francesa. Creó el personaje autobiográfico de Antoine Doinel.",
+    "peliculas_en_catalogo": ["Los 400 Golpes", "Jules et Jim"]
+  },
+  {
+    "nombre": "Martin Scorsese",
+    "pais": "Estados Unidos",
+    "bio": "Uno de los grandes directores vivos, explorador de la violencia, la culpa y la identidad italoamericana en Nueva York.",
+    "peliculas_en_catalogo": ["Taxi Driver"]
+  },
+  {
+    "nombre": "Ingmar Bergman",
+    "pais": "Suecia",
+    "bio": "Referente del cine existencial: la muerte, la fe y la soledad tratadas con una profundidad sin igual.",
+    "peliculas_en_catalogo": ["El Séptimo Sello"]
+  },
+  {
+    "nombre": "Vittorio De Sica",
+    "pais": "Italia",
+    "bio": "Padre del neorrealismo italiano junto a Rossellini, autor de Ladrones de bicicletas y Umberto D.",
+    "peliculas_en_catalogo": ["Umberto D"]
+  },
+  {
+    "nombre": "Joachim Trier",
+    "pais": "Noruega",
+    "bio": "Voz central del cine europeo actual, conocido por Reprise, Oslo 31 de agosto y The Worst Person in the World.",
+    "peliculas_en_catalogo": ["Valor Sentimental"]
+  }
+]

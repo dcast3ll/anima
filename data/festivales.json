@@ -1,0 +1,49 @@
+[
+  {
+    "nombre": "Festival de Cannes",
+    "ciudad": "Cannes, Francia",
+    "premios": [
+      {
+        "pelicula": "Los 400 Golpes",
+        "premio": "Premio a la mejor dirección",
+        "año": 1959
+      },
+      {
+        "pelicula": "El Séptimo Sello",
+        "premio": "Premio especial del Jurado (compartido)",
+        "año": 1957
+      },
+      {
+        "pelicula": "Taxi Driver",
+        "premio": "Palme d'Or",
+        "año": 1976
+      },
+      {
+        "pelicula": "Pulp Fiction",
+        "premio": "Palme d'Or",
+        "año": 1994
+      },
+      {
+        "pelicula": "Valor Sentimental",
+        "premio": "Gran Premio del Jurado",
+        "año": 2025
+      }
+    ]
+  },
+  {
+    "nombre": "Premios Óscar",
+    "ciudad": "Los Ángeles, Estados Unidos",
+    "premios": [
+      {
+        "pelicula": "Ocho y Medio",
+        "premio": "Mejor película de habla no inglesa",
+        "año": 1964
+      },
+      {
+        "pelicula": "El Padrino",
+        "premio": "Mejor película",
+        "año": 1973
+      }
+    ]
+  }
+]
