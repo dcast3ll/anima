@@ -20,9 +20,11 @@
     <h2 class="titulo-seccion">Catálogo</h2>
     <ul class="catalogo">
       {% for pelicula in peliculas %}
-      <li class="pelicula">
-        <span class="pelicula-titulo">{{ pelicula.titulo }}</span>
-        <span class="pelicula-meta">{{ pelicula.año }} · {{ pelicula.director }}</span>
+      <li>
+        <a class="pelicula" href="{{ url_for('detalle', id=loop.index0) }}">
+          <span class="pelicula-titulo">{{ pelicula.titulo }}</span>
+          <span class="pelicula-meta">{{ pelicula.año }} · {{ pelicula.director }}</span>
+        </a>
       </li>
       {% endfor %}
     </ul>

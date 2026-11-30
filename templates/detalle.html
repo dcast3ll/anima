@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pelicula.titulo }} · Anima Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Slab:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <a href="{{ url_for('lista') }}">
+        <img class="marquesina" src="{{ url_for('static', filename='logo.jpg') }}" alt="Anima Cinema">
+      </a>
+    </div>
+  </header>
+
+  <main class="contenedor detalle">
+    <a class="volver" href="{{ url_for('lista') }}">&larr; Volver al catálogo</a>
+
+    <h1 class="detalle-titulo">{{ pelicula.titulo }}</h1>
+    {% if pelicula.titulo_original and pelicula.titulo_original != pelicula.titulo %}
+    <p class="detalle-original">{{ pelicula.titulo_original }}</p>
+    {% endif %}
+
+    <p class="detalle-ficha">
+      {{ pelicula.año }} &middot; {{ pelicula.pais }} &middot; {{ pelicula.idioma }} &middot; {{ pelicula.genero }}
+    </p>
+
+    <p class="detalle-sinopsis">{{ pelicula.sinopsis }}</p>
+
+    {% if director %}
+    <section class="bloque">
+      <h2 class="bloque-titulo">Director</h2>
+      <p class="director-nombre">
+        {{ director.nombre }}
+        <span class="director-pais">{{ director.pais }}</span>
+      </p>
+      <p class="director-bio">{{ director.bio }}</p>
+    </section>
+    {% endif %}
+
+    {% if premios %}
+    <section class="bloque">
+      <h2 class="bloque-titulo">Festivales y premios</h2>
+      <ul class="premios">
+        {% for premio in premios %}
+        <li class="premio">
+          <span class="premio-festival">{{ premio.festival }}</span>
+          <span class="premio-ciudad">{{ premio.ciudad }}</span>
+          <span class="premio-detalle">{{ premio.premio }} ({{ premio.año }})</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
