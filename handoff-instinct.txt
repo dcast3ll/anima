@@ -1,0 +1,75 @@
+HANDOFF — Sesión de trabajo
+Para: agente "instinct" (autor de la tarea)
+Proyecto: Anima Cinema — catálogo local de cine de autor (Flask)
+
+===========================================================
+QUÉ ES
+===========================================================
+- Catálogo 100% local (sin DB, sin login, sin deploy). Datos en data/*.json.
+- Dos pantallas: lista de películas (con buscador) y detalle (director,
+  sinopsis y festivales/premios).
+- Spec de referencia: specifications.md.
+
+===========================================================
+DECISIONES
+===========================================================
+- CSS propio, sin framework, + Google Fonts: Playfair Display (títulos/logo),
+  Roboto Slab (rótulos), Inter (cuerpo).
+- Paleta: ciruela #2b1a29, crema #f4e8d0, magenta #b0215c, rosa #f4b8d3,
+  oro #e8d7a3.
+- logo.jpg se usa como hero del header (movido a static/logo.jpg).
+- Relaciones por nombre de texto: director = directores.nombre ==
+  peliculas.director; festivales = premios[] donde premios[].pelicula ==
+  pelicula.titulo.
+
+===========================================================
+ENTORNO
+===========================================================
+- Python 3.14.10 instalado vía winget. venv en .venv/. Flask 3.1.3.
+- Dependencias en requirements.txt.
+- Correr: activar .venv -> `flask --app app run` -> http://127.0.0.1:5000.
+
+===========================================================
+GIT
+===========================================================
+- Repo local inicializado y remoto en GitHub: https://github.com/dcast3ll/anima.git
+  rama principal: main.
+- Flujo enseñado (el humano ejecuta cada comando, la IA guía): init / add /
+  commit / log / diff, branch / switch, merge (fast-forward y merge commit de
+  tres vías), push, borrar rama.
+
+Commits principales:
+- 1c8e72e chore: initial project scaffold with spec, seed data and logo
+- 693bd98 feat: add movie list screen
+- 34764b9 chore: add Python dependencies
+- d0f1322 feat: style movie list with marquee header and Google Fonts
+- 13308f9 feat: add movie detail screen
+- aea17a0 docs: add README with setup instructions
+- 0653686 Merge branch 'feature/detalle'  (merge commit de tres vías)
+
+===========================================================
+HECHO HOY
+===========================================================
+- Lista renderizando las 14 películas desde JSON, con estilos.
+- Pantalla de detalle con director, sinopsis y festivales/premios.
+- Estilos: marquesina como header, tarjetas con hover, paleta y tipografías.
+- README.md con instrucciones.
+- Buscador en el cliente (título / director / año, sin distinguir mayúsculas
+  ni tildes) + estado vacío.
+
+===========================================================
+PENDIENTE
+===========================================================
+- Git Lección 3: conflicto a propósito (dos ramas tocando la misma línea).
+  Es lo próximo de la sesión.
+- Después: pull, Pull Request y convención de ramas main/develop/qa
+  (según specifications.md).
+- Fase 2 (funcional): nuevas features y, más adelante, hello-worlds de MCP y RAG.
+
+===========================================================
+NOTAS
+===========================================================
+- Contrato didáctico: el humano corre los comandos de Git; la IA solo guía y
+  explica. Mantener ese ritmo.
+- Archivos clave: app.py, templates/lista.html, templates/detalle.html,
+  static/css/estilos.css, static/js/buscador.js, data/*.json.
