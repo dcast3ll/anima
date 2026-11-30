@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -18,6 +18,31 @@ def cargar_json(nombre):
 def lista():
     peliculas = cargar_json("peliculas.json")
     return render_template("lista.html", peliculas=peliculas)
+
+
+@app.route("/pelicula/<int:id>")
+def detalle(id):
+    peliculas = cargar_json("peliculas.json")
+    if not 0 <= id < len(peliculas):
+        abort(404)
+    pelicula = peliculas[id]
+
+    directores = cargar_json("directores.json")
+    director = next(
+        (d for d in directores if d["nombre"] == pelicula["director"]), None
+    )
+
+    festivales = cargar_json("festivales.json")
+    premios = [
+        {"festival": festival["nombre"], "ciudad": festival["ciudad"], **premio}
+        for festival in festivales
+        for premio in festival.get("premios", [])
+        if premio["pelicula"] == pelicula["titulo"]
+    ]
+
+    return render_template(
+        "detalle.html", pelicula=pelicula, director=director, premios=premios
+    )
 
 
 if __name__ == "__main__":

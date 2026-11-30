@@ -83,8 +83,16 @@ main {
   gap: 1.1rem;
 }
 
+.catalogo > li {
+  display: flex;
+}
+
 .pelicula {
   position: relative;
+  display: block;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
   background: var(--panel);
   border: 1px solid var(--borde);
   border-radius: 10px;
@@ -106,15 +114,22 @@ main {
   transition: opacity 0.18s ease;
 }
 
-.pelicula:hover {
+.pelicula:hover,
+.pelicula:focus-visible {
   transform: translateY(-3px);
   border-color: var(--rosa);
   background: var(--panel-hover);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.pelicula:hover::before {
+.pelicula:hover::before,
+.pelicula:focus-visible::before {
   opacity: 1;
+}
+
+.pelicula:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
 }
 
 .pelicula-titulo {
@@ -135,4 +150,131 @@ main {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--oro);
+}
+
+/* --- Detalle --- */
+
+.volver {
+  display: inline-block;
+  margin: 1.5rem 0 1rem;
+  color: var(--rosa);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.volver:hover {
+  color: var(--crema);
+}
+
+.detalle-titulo {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0 0 0.3rem;
+  color: var(--crema);
+}
+
+.detalle-original {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--oro);
+  margin: 0 0 1rem;
+  opacity: 0.9;
+}
+
+.detalle-ficha {
+  font-family: var(--fuente-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  color: var(--oro);
+  margin: 0 0 1.6rem;
+}
+
+.detalle-sinopsis {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 70ch;
+  color: var(--crema);
+  margin: 0 0 2.5rem;
+}
+
+.bloque {
+  border-top: 1px solid var(--borde);
+  padding-top: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.bloque-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rosa);
+  margin: 0 0 0.8rem;
+}
+
+.director-nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  margin: 0 0 0.3rem;
+}
+
+.director-pais {
+  font-family: var(--fuente-rotulo);
+  font-size: 0.75rem;
+  color: var(--oro);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-left: 0.4rem;
+}
+
+.director-bio {
+  line-height: 1.65;
+  max-width: 70ch;
+  margin: 0;
+  color: rgba(244, 232, 208, 0.85);
+}
+
+.premios {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.premio {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--magenta);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+
+.premio-festival {
+  font-family: var(--fuente-titulo);
+  font-size: 1.05rem;
+  color: var(--crema);
+  margin-right: 0.4rem;
+}
+
+.premio-ciudad {
+  font-family: var(--fuente-rotulo);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--oro);
+}
+
+.premio-detalle {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--rosa);
 }
