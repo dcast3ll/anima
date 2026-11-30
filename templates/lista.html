@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anima Cinema</title>
+</head>
+<body>
+  <header>
+    <h1>Anima Cinema</h1>
+  </header>
+
+  <main>
+    <h2>Catálogo</h2>
+    <ul>
+      {% for pelicula in peliculas %}
+      <li>
+        <strong>{{ pelicula.titulo }}</strong>
+        <span>{{ pelicula.año }} · {{ pelicula.director }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
