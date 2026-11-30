@@ -4,19 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anima Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Slab:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 <body>
   <header>
-    <h1>Anima Cinema</h1>
+    <div class="contenedor">
+      <img class="marquesina" src="{{ url_for('static', filename='logo.jpg') }}" alt="Anima Cinema">
+    </div>
   </header>
 
-  <main>
-    <h2>Catálogo</h2>
-    <ul>
+  <main class="contenedor">
+    <h2 class="titulo-seccion">Catálogo</h2>
+    <ul class="catalogo">
       {% for pelicula in peliculas %}
-      <li>
-        <strong>{{ pelicula.titulo }}</strong>
-        <span>{{ pelicula.año }} · {{ pelicula.director }}</span>
+      <li class="pelicula">
+        <span class="pelicula-titulo">{{ pelicula.titulo }}</span>
+        <span class="pelicula-meta">{{ pelicula.año }} · {{ pelicula.director }}</span>
       </li>
       {% endfor %}
     </ul>
