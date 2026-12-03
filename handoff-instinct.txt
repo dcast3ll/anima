@@ -73,3 +73,29 @@ NOTAS
   explica. Mantener ese ritmo.
 - Archivos clave: app.py, templates/lista.html, templates/detalle.html,
   static/css/estilos.css, static/js/buscador.js, data/*.json.
+
+===========================================================
+ACTUALIZACIÓN — Sesión 2 (merge con conflictos)
+===========================================================
+HECHO
+- Lección 3 completada: merge con conflicto a propósito.
+- Ejercicio: dos ramas (feature/tagline y feature/contador) cambiaron la MISMA
+  línea del <h2> en templates/lista.html. Merge de la primera entró limpio
+  (fast-forward); el merge de la segunda chocó -> conflicto; se resolvió
+  combinando ambas intenciones.
+- Título final: "Catálogo de autor — {{ peliculas|length }} títulos"
+  (en pantalla: "Catálogo de autor — 14 títulos").
+- Commits nuevos: 2c470d4, 50281bf y ee27d14 (merge). Todo pusheado a main.
+
+ESTADO ACTUAL
+- main = origin/main en ee27d14. Sin ramas locales extra. Árbol limpio
+  (salvo .atl/, artefacto de herramientas, que NO se commitea).
+
+PRÓXIMO (dónde vamos)
+1. Conflicto #2: mismo nivel de dificultad, escenario distinto (p. ej. un
+   mismo bloque de CSS o una línea de app.py, no el <h2>) para practicar otra vez.
+2. Luego, según specifications.md: `pull`, Pull Request y convención de ramas
+   main/develop/qa.
+3. Después: Fase 2 (funcional), nuevas features y MCP/RAG.
+
+NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
