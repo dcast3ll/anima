@@ -99,3 +99,38 @@ PRÓXIMO (dónde vamos)
 3. Después: Fase 2 (funcional), nuevas features y MCP/RAG.
 
 NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
+
+===========================================================
+ACTUALIZACIÓN — Sesión 3 (Conflicto 2, Pull Requests y primera feature)
+===========================================================
+HECHO
+- Conflicto 2 practicado en CSS: dos ramas (feature/acento-rosa y
+  feature/acento-oro) tocaron la MISMA línea `color` de .titulo-seccion.
+  Merge de rosa limpio (ff); merge de oro -> conflicto; resuelto ELEGIENDO
+  uno solo (oro). Contraste con el Conflicto 1, que se resolvió combinando.
+- Flujo de Pull Request contra main + `pull`:
+  * PR #1 "feat: add site footer" (rama feature/footer) -> merge en GitHub
+    -> git fetch / git status (behind by 2) -> git pull (fast-forward).
+  * Aprendido fetch vs pull y el borrado de rama remota:
+    `git push origin --delete <rama>`.
+- Primera feature de la fase funcional: FAVORITOS con localStorage.
+  * Botón corazón (♡/♥) por película, persistente en localStorage
+    (clave "anima:favoritos"), con aria-pressed.
+  * Nuevo archivo static/js/favoritos.js; estilos .favorito en estilos.css.
+  * PR #2 "feat: add persistent favorites to catalog" mergeado.
+
+ESTADO ACTUAL
+- main = origin/main en 65424b3. Sin ramas locales extra; remoto solo main.
+- Árbol limpio (salvo .atl/, artefacto de herramientas, que NO se commitea).
+- PRs mergeados: #1 footer (ba75c47), #2 favoritos (65424b3).
+
+PRÓXIMO (dónde vamos)
+1. Siguiente feature natural: toggle "Solo favoritas" junto al buscador
+   (mostrar solo las marcadas).
+2. Otras candidatas: ordenar por año/título, filtrar por género, página de
+   director.
+3. Convención de ramas main/develop/qa: pendiente A PROPÓSITO (se decidió no
+   montarla aún; seguimos con feature -> PR -> main).
+4. Fase 2 abierta: más features y, más adelante, MCP/RAG.
+
+NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
