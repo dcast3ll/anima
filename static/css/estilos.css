@@ -322,3 +322,22 @@ main {
 .sin-resultados[hidden] {
   display: none;
 }
+
+/* --- Footer --- */
+
+.pie {
+  margin-top: 3rem;
+  padding: 1.5rem 0 2.2rem;
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  font-family: var(--fuente-rotulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oro);
+  opacity: 0.8;
+}
+
+.pie p {
+  margin: 0;
+}
