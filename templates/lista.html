@@ -30,6 +30,9 @@
           <span class="pelicula-titulo">{{ pelicula.titulo }}</span>
           <span class="pelicula-meta">{{ pelicula.año }} · {{ pelicula.director }}</span>
         </a>
+        <button class="favorito" type="button" data-id="{{ loop.index0 }}" aria-pressed="false" aria-label="Marcar como favorita">
+          <span class="favorito-icono" aria-hidden="true">♡</span>
+        </button>
       </li>
       {% endfor %}
     </ul>
@@ -42,5 +45,6 @@
   </footer>
 
   <script src="{{ url_for('static', filename='js/buscador.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/favoritos.js') }}" defer></script>
 </body>
 </html>
