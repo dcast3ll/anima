@@ -84,6 +84,7 @@ main {
 }
 
 .catalogo > li {
+  position: relative;
   display: flex;
 }
 
@@ -340,4 +341,46 @@ main {
 
 .pie p {
   margin: 0;
+}
+
+/* --- Favoritos --- */
+
+.favorito {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: rgba(244, 232, 208, 0.4);
+  background: rgba(33, 19, 32, 0.6);
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.favorito:hover {
+  color: var(--rosa);
+  border-color: var(--rosa);
+  transform: scale(1.08);
+}
+
+.favorito.is-fav {
+  color: var(--rosa);
+  border-color: var(--rosa);
+}
+
+.favorito.is-fav .favorito-icono {
+  text-shadow: 0 0 8px rgba(244, 184, 211, 0.6);
+}
+
+.favorito:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
 }
