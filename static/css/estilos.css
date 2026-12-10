@@ -284,12 +284,15 @@ main {
 
 .buscador-contenedor {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   margin: 0 0 2rem;
 }
 
 .buscador {
-  width: 100%;
+  flex: 1 1 320px;
   max-width: 480px;
   padding: 0.75rem 1rem;
   font-family: var(--fuente-cuerpo);
@@ -381,6 +384,51 @@ main {
 }
 
 .favorito:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+/* --- Toggle solo favoritas --- */
+
+.toggle-favoritas {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-favoritas input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggle-favoritas-texto {
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  color: var(--oro);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.toggle-favoritas-texto:hover {
+  border-color: var(--rosa);
+}
+
+.toggle-favoritas input:checked + .toggle-favoritas-texto {
+  color: var(--ciruela-profundo);
+  background: var(--rosa);
+  border-color: var(--rosa);
+}
+
+.toggle-favoritas input:focus-visible + .toggle-favoritas-texto {
   outline: 2px solid var(--rosa);
   outline-offset: 2px;
 }
