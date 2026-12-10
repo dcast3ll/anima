@@ -134,3 +134,30 @@ PRÓXIMO (dónde vamos)
 4. Fase 2 abierta: más features y, más adelante, MCP/RAG.
 
 NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
+
+===========================================================
+ACTUALIZACIÓN — Sesión 4 (toggle "Solo favoritas")
+===========================================================
+HECHO
+- Feature "Solo favoritas" (PR #3 "feat: add solo favoritas filter", merge 921131f).
+  * Checkbox "♡ Solo favoritas" junto al buscador.
+  * Filtro combinado: texto (título / director / año) + solo favoritas.
+  * Mensaje vacío propio: "Todavía no marcaste favoritas." cuando aplica.
+  * static/js/buscador.js pasa a ser el controlador del filtro (expone
+    window.aplicarFiltrosCatalogo); favoritos.js lo refresca al marcar/desmarcar.
+  * Estilos del toggle en estilos.css.
+- Flujo completo: rama -> commit -> push -> PR #3 -> merge en GitHub -> pull -> limpieza.
+
+ESTADO ACTUAL
+- main = origin/main en 921131f. Sin ramas locales ni remotas extra (solo main).
+- Árbol limpio (salvo .atl/, artefacto de herramientas, que NO se commitea).
+- PRs mergeados: #1 footer, #2 favoritos (localStorage), #3 solo favoritas.
+
+PRÓXIMO (dónde vamos)
+1. Cerrar la parte de Git con la ceremonia main/develop/qa: montar las ramas y
+   practicar la promoción (feature -> develop -> qa -> main). Siguiente sesión.
+2. Otras features candidatas: ordenar por año/título, filtrar por género,
+   página de director.
+3. Fase 2 abierta: más features y, más adelante, MCP/RAG.
+
+NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
