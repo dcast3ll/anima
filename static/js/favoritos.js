@@ -16,6 +16,12 @@ const guardarFavoritos = () => {
   localStorage.setItem(CLAVE, JSON.stringify(favoritos));
 };
 
+const refrescarFiltro = () => {
+  if (typeof window.aplicarFiltrosCatalogo === "function") {
+    window.aplicarFiltrosCatalogo();
+  }
+};
+
 const pintarBoton = (boton, activo) => {
   boton.classList.toggle("is-fav", activo);
   boton.setAttribute("aria-pressed", String(activo));
@@ -45,5 +51,9 @@ document.querySelectorAll(".favorito").forEach((boton) => {
 
     guardarFavoritos();
     pintarBoton(boton, activo);
+    refrescarFiltro();
   });
 });
+
+// Refresca el filtro tras aplicar el estado inicial de favoritos.
+refrescarFiltro();
