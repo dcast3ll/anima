@@ -31,7 +31,7 @@
     </p>
 
     <section class="bloque">
-      <h2 class="bloque-titulo">Comprar entrada</h2>
+      <h2 class="bloque-titulo">{% if funcion.disponibles > 0 %}Comprar entrada{% else %}Función agotada{% endif %}</h2>
 
       {% if error %}
       <p class="mensaje-error" role="alert">{{ error }}</p>
@@ -66,7 +66,7 @@
 
       <p class="compra-simulada">Compra simulada: no se realiza ningún pago real.</p>
       {% else %}
-      <p class="agotada-aviso">Función agotada. No quedan entradas disponibles.</p>
+      <p class="agotada-aviso">No quedan entradas disponibles para esta función.</p>
       {% endif %}
     </section>
   </main>

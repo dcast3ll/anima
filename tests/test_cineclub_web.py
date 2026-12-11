@@ -71,6 +71,7 @@ class WebCineClubTests(unittest.TestCase):
         self.assertEqual(respuesta.status_code, 200)
         pagina = respuesta.get_data(as_text=True)
         self.assertIn("Ocho y Medio", pagina)
+        self.assertIn("Comprar entrada", pagina)
         self.assertIn('name="cantidad"', pagina)
         self.assertIn('name="cedula"', pagina)
         self.assertIn('name="telefono"', pagina)
@@ -120,7 +121,8 @@ class WebCineClubTests(unittest.TestCase):
 
         self.assertEqual(respuesta.status_code, 200)
         pagina = respuesta.get_data(as_text=True)
-        self.assertIn("agotada", pagina.lower())
+        self.assertIn('<h2 class="bloque-titulo">Función agotada</h2>', pagina)
+        self.assertNotIn("Comprar entrada", pagina)
         self.assertNotIn('name="referencia"', pagina)
 
     def test_consulta_web_de_entrada(self):
