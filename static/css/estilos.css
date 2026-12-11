@@ -605,6 +605,8 @@ main {
 }
 
 .campo input {
+  width: 100%;
+  min-width: 0;
   padding: 0.7rem 0.9rem;
   font-family: var(--fuente-cuerpo);
   font-size: 0.95rem;
