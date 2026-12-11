@@ -9,6 +9,9 @@ env/
 # Environment
 .env
 
+# Local Cine Club purchase state (simulated purchases)
+data/cineclub_entradas.json
+
 # Editor / OS
 .vscode/
 .idea/
