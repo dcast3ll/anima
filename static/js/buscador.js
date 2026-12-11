@@ -49,3 +49,34 @@ if (soloFavoritas) soloFavoritas.addEventListener("change", aplicarFiltros);
 window.aplicarFiltrosCatalogo = aplicarFiltros;
 
 aplicarFiltros();
+
+// --- Orden del catálogo ---
+const selectOrden = document.querySelector("#orden");
+const catalogo = document.querySelector(".catalogo");
+const ordenOriginal = catalogo ? Array.from(catalogo.children) : [];
+
+const comparadores = {
+  "anio-asc": (a, b) => Number(a.dataset.anio) - Number(b.dataset.anio),
+  "anio-desc": (a, b) => Number(b.dataset.anio) - Number(a.dataset.anio),
+  "titulo-asc": (a, b) =>
+    a.dataset.titulo.localeCompare(b.dataset.titulo, "es", {
+      sensitivity: "base",
+    }),
+  "titulo-desc": (a, b) =>
+    b.dataset.titulo.localeCompare(a.dataset.titulo, "es", {
+      sensitivity: "base",
+    }),
+};
+
+const aplicarOrden = (valor) => {
+  if (!catalogo) return;
+  const items = ordenOriginal.slice();
+  const comparador = comparadores[valor];
+  if (comparador) items.sort(comparador);
+  items.forEach((li) => catalogo.appendChild(li));
+};
+
+if (selectOrden) {
+  selectOrden.addEventListener("change", () => aplicarOrden(selectOrden.value));
+  aplicarOrden(selectOrden.value);
+}
