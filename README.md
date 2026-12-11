@@ -37,19 +37,25 @@ Luego abre <http://127.0.0.1:5000>.
 
 ## Cine Club
 
-Cartelera ficticia con compra simulada por Pago Móvil y cupos por sala.
+Cartelera ficticia con compra simulada por Pago Móvil y cupos por sala. Los precios
+están en bolívares (Bs) y cada compra guarda su total.
 
-- `/cineclub` — cartelera con las funciones y las entradas disponibles.
+- `/cineclub` — cartelera con las funciones, precios y cupos disponibles.
 - `/cineclub/funcion/<id>` — detalle de la función y formulario de compra.
+- `/cineclub/entrada/<referencia>` — confirmación con código `ANI-XXXXX`, referencia y total.
 
 API JSON:
 
-- `GET /api/funciones` (filtros opcionales `pelicula` y `fecha`).
-- `GET /api/funciones/<id>` — detalle con `disponibles`.
+- `GET /api/funciones` (filtros opcionales `pelicula` y `fecha`); incluye `vendidas`,
+  `disponibles` y `agotada`.
+- `GET /api/funciones/<id>` — detalle.
 - `GET /api/funciones/<id>/disponibilidad` — `capacidad`, `vendidas`, `disponibles`.
 - `POST /api/entradas` — compra simulada (`funcion_id`, `cantidad`, `cedula`,
-  `telefono`, `banco_origen`, `referencia`).
+  `telefono`, `banco_origen`, `referencia`); responde `201 {entrada, funcion}`.
 - `GET /api/entradas/<referencia>` — estado de la compra.
+
+Los errores usan una forma única:
+`{"error": {"codigo": "...", "campo": "...", "mensaje": "..."}}` con `400`, `404` o `409`.
 
 ## Pruebas
 
