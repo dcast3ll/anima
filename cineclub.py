@@ -42,7 +42,18 @@ def _servicio():
 
 
 def _error_json(error):
-    return jsonify({"error": error.mensaje}), error.status
+    return (
+        jsonify(
+            {
+                "error": {
+                    "codigo": error.codigo,
+                    "campo": error.campo,
+                    "mensaje": error.mensaje,
+                }
+            }
+        ),
+        error.status,
+    )
 
 
 @bp.app_template_filter("fecha_cine")
@@ -170,7 +181,15 @@ def api_comprar():
     except ErrorCineClub as error:
         return _error_json(error)
 
-    return jsonify({"entrada": entrada}), 201
+    return (
+        jsonify(
+            {
+                "entrada": entrada,
+                "funcion": _servicio().obtener_funcion(entrada["funcion_id"]),
+            }
+        ),
+        201,
+    )
 
 
 @bp.get("/api/entradas/<referencia>")
