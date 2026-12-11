@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cine Club — Anima Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Slab:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header>
+    <div class="contenedor cabecera">
+      <a class="marca" href="{{ url_for('lista') }}">
+        <img class="marquesina" src="{{ url_for('static', filename='logo.jpg') }}" alt="Anima Cinema">
+      </a>
+      <p class="slogan">Cine Club</p>
+      <nav class="menu">
+        <a class="menu-enlace" href="{{ url_for('lista') }}">Catálogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <h2 class="titulo-seccion">Cartelera — {{ funciones|length }} funciones</h2>
+
+    {% if funciones %}
+    <ul class="cartelera">
+      {% for funcion in funciones %}
+      <li>
+        <a class="funcion" href="{{ url_for('cineclub.funcion', funcion_id=funcion.id) }}">
+          <span class="funcion-pelicula">{{ funcion.pelicula }}</span>
+          <span class="funcion-meta">{{ funcion.fecha_hora|fecha_cine }} · {{ funcion.sala }}</span>
+          <span class="funcion-pie">
+            <span class="funcion-precio">{{ funcion.precio|precio_bs }}</span>
+            {% if funcion.disponibles > 0 %}
+            <span class="funcion-disponibles">Quedan {{ funcion.disponibles }} entradas</span>
+            {% else %}
+            <span class="funcion-agotada">Agotada</span>
+            {% endif %}
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="sin-resultados">No hay funciones programadas.</p>
+    {% endif %}
+  </main>
+
+  <footer class="pie">
+    <p>Anima Cinema · Cine Club simulado{% if version %} · v{{ version }}{% endif %}</p>
+  </footer>
+</body>
+</html>

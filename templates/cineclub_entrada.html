@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrada {{ entrada.referencia }} — Cine Club · Anima Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Slab:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header>
+    <div class="contenedor cabecera">
+      <a class="marca" href="{{ url_for('lista') }}">
+        <img class="marquesina" src="{{ url_for('static', filename='logo.jpg') }}" alt="Anima Cinema">
+      </a>
+      <p class="slogan">Cine Club</p>
+      <nav class="menu">
+        <a class="menu-enlace" href="{{ url_for('cineclub.cartelera') }}">Cartelera</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <a class="volver" href="{{ url_for('cineclub.cartelera') }}">&larr; Volver a la cartelera</a>
+
+    <h2 class="titulo-seccion">Compra confirmada</h2>
+
+    <div class="entrada">
+      <p class="entrada-codigo" aria-label="Código de entrada">{{ entrada.id }}</p>
+
+      <dl class="entrada-ficha">
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Película</dt>
+          <dd class="entrada-dato-valor">{{ funcion.pelicula }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Función</dt>
+          <dd class="entrada-dato-valor">{{ funcion.fecha_hora|fecha_cine }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Sala</dt>
+          <dd class="entrada-dato-valor">{{ funcion.sala }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Cantidad</dt>
+          <dd class="entrada-dato-valor">{{ entrada.cantidad }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Total</dt>
+          <dd class="entrada-dato-valor">{{ entrada.total|precio_bs }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Referencia</dt>
+          <dd class="entrada-dato-valor">{{ entrada.referencia }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Estado</dt>
+          <dd class="entrada-dato-valor">{{ entrada.estado }}</dd>
+        </div>
+        <div class="entrada-dato">
+          <dt class="entrada-dato-etiqueta">Compra</dt>
+          <dd class="entrada-dato-valor">{{ entrada.creado_en|fecha_cine }}</dd>
+        </div>
+      </dl>
+
+      <p class="compra-simulada">Guarda tu código y tu referencia para consultar la compra.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Anima Cinema · Cine Club simulado{% if version %} · v{{ version }}{% endif %}</p>
+  </footer>
+</body>
+</html>

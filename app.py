@@ -3,11 +3,16 @@ from pathlib import Path
 
 from flask import Flask, abort, render_template
 
+from cineclub import bp as cineclub_bp
+from services.cineclub import CineClub
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 VERSION_FILE = BASE_DIR / "VERSION"
 
 app = Flask(__name__)
+app.config["CINECLUB"] = CineClub(DATA_DIR)
+app.register_blueprint(cineclub_bp)
 
 
 def cargar_json(nombre):

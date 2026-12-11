@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "pelicula": "Ocho y Medio",
+    "sala": "Sala Lumière",
+    "fecha_hora": "2026-12-12T18:30:00-04:00",
+    "precio": 180.0,
+    "capacidad": 60
+  },
+  {
+    "id": 2,
+    "pelicula": "Luces de la Ciudad",
+    "sala": "Sala Méliès",
+    "fecha_hora": "2026-12-12T21:00:00-04:00",
+    "precio": 150.0,
+    "capacidad": 40
+  },
+  {
+    "id": 3,
+    "pelicula": "El Padrino",
+    "sala": "Sala Varda",
+    "fecha_hora": "2026-12-13T19:00:00-04:00",
+    "precio": 170.0,
+    "capacidad": 50
+  },
+  {
+    "id": 4,
+    "pelicula": "Pulp Fiction",
+    "sala": "Sala Lumière",
+    "fecha_hora": "2026-12-14T20:30:00-04:00",
+    "precio": 160.0,
+    "capacidad": 60
+  },
+  {
+    "id": 5,
+    "pelicula": "Ocho y Medio",
+    "sala": "Sala Varda",
+    "fecha_hora": "2026-12-15T18:30:00-04:00",
+    "precio": 120.0,
+    "capacidad": 2
+  },
+  {
+    "id": 6,
+    "pelicula": "El Padrino",
+    "sala": "Sala Méliès",
+    "fecha_hora": "2026-12-16T20:00:00-04:00",
+    "precio": 150.0,
+    "capacidad": 45
+  },
+  {
+    "id": 7,
+    "pelicula": "Pulp Fiction",
+    "sala": "Sala Varda",
+    "fecha_hora": "2026-12-17T19:00:00-04:00",
+    "precio": 180.0,
+    "capacidad": 50
+  }
+]

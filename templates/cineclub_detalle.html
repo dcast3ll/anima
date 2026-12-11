@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ funcion.pelicula }} — Cine Club · Anima Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Roboto+Slab:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header>
+    <div class="contenedor cabecera">
+      <a class="marca" href="{{ url_for('lista') }}">
+        <img class="marquesina" src="{{ url_for('static', filename='logo.jpg') }}" alt="Anima Cinema">
+      </a>
+      <p class="slogan">Cine Club</p>
+      <nav class="menu">
+        <a class="menu-enlace" href="{{ url_for('cineclub.cartelera') }}">Cartelera</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <a class="volver" href="{{ url_for('cineclub.cartelera') }}">&larr; Volver a la cartelera</a>
+
+    <h1 class="detalle-titulo">{{ funcion.pelicula }}</h1>
+    <p class="detalle-ficha">
+      {{ funcion.fecha_hora|fecha_cine }} &middot; {{ funcion.sala }} &middot; {{ funcion.precio|precio_bs }}
+    </p>
+
+    <section class="bloque">
+      <h2 class="bloque-titulo">Comprar entrada</h2>
+
+      {% if error %}
+      <p class="mensaje-error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      {% if funcion.disponibles > 0 %}
+      <p class="compra-nota">Quedan {{ funcion.disponibles }} de {{ funcion.capacidad }} entradas.</p>
+
+      <form class="formulario-compra" method="post" action="{{ url_for('cineclub.comprar', funcion_id=funcion.id) }}">
+        <label class="campo">
+          <span class="campo-etiqueta">Cantidad</span>
+          <input type="number" name="cantidad" min="1" max="{{ funcion.disponibles }}" value="{{ formulario.get('cantidad', 1) }}" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Cédula</span>
+          <input type="text" name="cedula" value="{{ formulario.get('cedula', '') }}" placeholder="V-12345678" autocomplete="off" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Teléfono</span>
+          <input type="tel" name="telefono" value="{{ formulario.get('telefono', '') }}" placeholder="0414-1234567" autocomplete="off" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Banco de origen</span>
+          <input type="text" name="banco_origen" value="{{ formulario.get('banco_origen', '') }}" placeholder="Banesco" autocomplete="off" required>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Referencia de Pago Móvil</span>
+          <input type="text" name="referencia" value="{{ formulario.get('referencia', '') }}" placeholder="123456" autocomplete="off" required>
+        </label>
+        <button class="boton" type="submit">Pagar con Pago Móvil</button>
+      </form>
+
+      <p class="compra-simulada">Compra simulada: no se realiza ningún pago real.</p>
+      {% else %}
+      <p class="agotada-aviso">Función agotada. No quedan entradas disponibles.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Anima Cinema · Cine Club simulado{% if version %} · v{{ version }}{% endif %}</p>
+  </footer>
+</body>
+</html>
