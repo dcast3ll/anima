@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "anima-cineclub": {
+        "type": "local",
+        "command": [
+          ".venv\\Scripts\\python.exe",
+          "mcp_server.py"
+        ]
+      }
+    }
+  }
+}
