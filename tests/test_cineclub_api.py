@@ -1,4 +1,4 @@
-"""Tests de la API JSON del Cine Club (Flask test_client)."""
+﻿"""Tests de la API JSON del Cine Club (Flask test_client)."""
 
 import json
 import tempfile
@@ -13,7 +13,7 @@ FUNCIONES = [
         "id": 1,
         "pelicula": "Ocho y Medio",
         "sala": "Sala Lumière",
-        "fecha_hora": "2026-12-12T18:30:00",
+        "fecha_hora": "2026-12-12T18:30:00-04:00",
         "precio": 180.0,
         "capacidad": 5,
     },
@@ -21,7 +21,7 @@ FUNCIONES = [
         "id": 2,
         "pelicula": "El Padrino",
         "sala": "Sala Lumière",
-        "fecha_hora": "2026-12-13T19:00:00",
+        "fecha_hora": "2026-12-13T19:00:00-04:00",
         "precio": 200.0,
         "capacidad": 60,
     },
@@ -33,7 +33,7 @@ COMPRA = {
     "cedula": "V-12345678",
     "telefono": "0414-1234567",
     "banco_origen": "Banesco",
-    "referencia": "REF-001",
+    "referencia": "REF001",
 }
 
 
@@ -61,6 +61,7 @@ class ApiCineClubTests(unittest.TestCase):
         funciones = respuesta.get_json()
         self.assertEqual(len(funciones), 2)
         self.assertEqual(funciones[0]["disponibles"], 5)
+        self.assertFalse(funciones[0]["agotada"])
         self.assertEqual(funciones[0]["precio"], 180.0)
 
     def test_listar_funciones_filtra_por_pelicula(self):
@@ -81,7 +82,14 @@ class ApiCineClubTests(unittest.TestCase):
         respuesta = self.client.get("/api/funciones/999")
 
         self.assertEqual(respuesta.status_code, 404)
-        self.assertIn("error", respuesta.get_json())
+        self.assertEqual(
+            respuesta.get_json()["error"],
+            {
+                "codigo": "no_existe",
+                "campo": "funcion_id",
+                "mensaje": "La función no existe.",
+            },
+        )
 
     def test_disponibilidad(self):
         respuesta = self.client.get("/api/funciones/1/disponibilidad")
@@ -89,23 +97,22 @@ class ApiCineClubTests(unittest.TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertEqual(
             respuesta.get_json(),
-            {
-                "funcion_id": 1,
-                "capacidad": 5,
-                "vendidas": 0,
-                "disponibles": 5,
-            },
+            {"capacidad": 5, "vendidas": 0, "disponibles": 5},
         )
 
     def test_compra_confirmada(self):
         respuesta = self.comprar()
 
         self.assertEqual(respuesta.status_code, 201)
-        entrada = respuesta.get_json()["entrada"]
+        datos = respuesta.get_json()
+        entrada = datos["entrada"]
+        self.assertEqual(datos["funcion"]["id"], 1)
+        self.assertEqual(datos["funcion"]["disponibles"], 3)
         self.assertEqual(entrada["estado"], "confirmada")
-        self.assertEqual(entrada["referencia"], "REF-001")
+        self.assertEqual(entrada["referencia"], "REF001")
         self.assertEqual(entrada["cantidad"], 2)
-        self.assertTrue(entrada["id"])
+        self.assertEqual(entrada["total"], 360.0)
+        self.assertRegex(entrada["id"], r"^ANI-[A-HJ-NP-Z2-9]{5}$")
 
         disponibilidad = self.client.get(
             "/api/funciones/1/disponibilidad"
@@ -116,10 +123,13 @@ class ApiCineClubTests(unittest.TestCase):
     def test_compra_sin_cupo(self):
         self.comprar(cantidad=4)
 
-        respuesta = self.comprar(referencia="REF-002")
+        respuesta = self.comprar(referencia="REF002")
 
         self.assertEqual(respuesta.status_code, 409)
-        self.assertIn("cupo", respuesta.get_json()["error"])
+        error = respuesta.get_json()["error"]
+        self.assertEqual(error["codigo"], "sin_cupo")
+        self.assertEqual(error["campo"], "cantidad")
+        self.assertIn("cupo", error["mensaje"])
 
     def test_compra_con_referencia_duplicada(self):
         self.comprar()
@@ -127,13 +137,25 @@ class ApiCineClubTests(unittest.TestCase):
         respuesta = self.comprar(cantidad=1)
 
         self.assertEqual(respuesta.status_code, 409)
-        self.assertIn("referencia", respuesta.get_json()["error"])
+        error = respuesta.get_json()["error"]
+        self.assertEqual(error["codigo"], "referencia_duplicada")
+        self.assertEqual(error["campo"], "referencia")
 
     def test_compra_con_cantidad_invalida(self):
         respuesta = self.comprar(cantidad=0)
 
         self.assertEqual(respuesta.status_code, 400)
-        self.assertIn("cantidad", respuesta.get_json()["error"])
+        error = respuesta.get_json()["error"]
+        self.assertEqual(error["codigo"], "validacion")
+        self.assertEqual(error["campo"], "cantidad")
+
+    def test_compra_con_banco_desconocido(self):
+        respuesta = self.comprar(banco_origen="Banco Inventado")
+
+        self.assertEqual(respuesta.status_code, 400)
+        error = respuesta.get_json()["error"]
+        self.assertEqual(error["codigo"], "validacion")
+        self.assertEqual(error["campo"], "banco_origen")
 
     def test_compra_sin_campos_obligatorios(self):
         for campo in ("cedula", "telefono", "banco_origen", "referencia"):
@@ -142,27 +164,33 @@ class ApiCineClubTests(unittest.TestCase):
                 del datos[campo]
                 respuesta = self.client.post("/api/entradas", json=datos)
                 self.assertEqual(respuesta.status_code, 400)
+                self.assertEqual(respuesta.get_json()["error"]["campo"], campo)
 
     def test_compra_sin_cuerpo_json(self):
         respuesta = self.client.post("/api/entradas")
 
         self.assertEqual(respuesta.status_code, 400)
-        self.assertIn("error", respuesta.get_json())
+        error = respuesta.get_json()["error"]
+        self.assertEqual(error["codigo"], "validacion")
+        self.assertIsNone(error["campo"])
 
     def test_consulta_de_entrada_por_referencia(self):
         self.comprar()
 
-        respuesta = self.client.get("/api/entradas/REF-001")
+        respuesta = self.client.get("/api/entradas/REF001")
 
         self.assertEqual(respuesta.status_code, 200)
         datos = respuesta.get_json()
-        self.assertEqual(datos["entrada"]["referencia"], "REF-001")
+        self.assertEqual(datos["entrada"]["referencia"], "REF001")
         self.assertEqual(datos["funcion"]["pelicula"], "Ocho y Medio")
 
     def test_consulta_de_referencia_inexistente(self):
-        respuesta = self.client.get("/api/entradas/REF-FANTASMA")
+        respuesta = self.client.get("/api/entradas/FANTASMA")
 
         self.assertEqual(respuesta.status_code, 404)
+        self.assertEqual(
+            respuesta.get_json()["error"]["codigo"], "no_existe"
+        )
 
     def test_catalogo_principal_sigue_funcionando(self):
         self.assertEqual(self.client.get("/").status_code, 200)
