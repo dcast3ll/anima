@@ -161,3 +161,40 @@ PRÓXIMO (dónde vamos)
 3. Fase 2 abierta: más features y, más adelante, MCP/RAG.
 
 NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
+
+===========================================================
+ACTUALIZACIÓN — Sesión 5 (ceremonia develop/qa + orden del catálogo)
+===========================================================
+HECHO
+- Ajuste estético: header con logo pequeño a la izquierda + slogan "Cine de Autor"
+  (hecho directo a main, en automático).
+- Ceremonia de ramas montada:
+  * develop (integración) y qa (pre-release) creadas y pusheadas.
+  * Flujo acordado: feature -> develop -> qa -> main.
+  * Branch protection en main (Settings > Branches): solo entra por PR.
+- Versión visible en footer:
+  * Archivo VERSION (0.1.0 y luego 0.1.1).
+  * app.py: leer_version() + @app.context_processor inyecta `version`.
+  * Templates muestran "· v{{ version }}" en el footer (lista y detalle).
+- Error y recuperación (lección): el PR #4 se mergeó develop -> main por error
+  (base equivocada). Se recuperó SIN reescribir historia (opción A): se sincronizó
+  qa con develop y se promovió bien. Lección: un merge equivocado a main se
+  corrige con revert/sync, no borrando historia.
+- Feature "orden del catálogo":
+  * <select id="orden"> con Orden original / Año asc-desc / Título A-Z / Z-A.
+  * data-anio y data-titulo por tarjeta; lógica en static/js/buscador.js;
+    estilos .orden en estilos.css.
+  * Ciclo completo: feature/orden-catalogo -> develop (squash merge) -> qa -> main.
+  * Nota: tras squash, `git branch -d` se niega; se usa `-D` para borrar la rama.
+
+ESTADO ACTUAL
+- main = c3acb11 (PR #9), qa = 6a7c177 (PR #8), develop = a9b94ff.
+- Ramas remotas: solo main, develop, qa. Sin ramas de feature.
+- App en v0.1.1, con orden del catálogo. main protegida (solo PR).
+
+PRÓXIMO (dónde vamos)
+- Pendiente de definir con David (quiere consultar/asesorarse sobre un tema).
+- Candidatas de feature: filtrar por género, página de director, ordenar por género.
+- Fase 2 abierta: más features y, más adelante, MCP/RAG.
+
+NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.

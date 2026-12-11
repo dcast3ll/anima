@@ -473,3 +473,244 @@ main {
   outline: 2px solid var(--rosa);
   outline-offset: 2px;
 }
+
+/* --- Cine Club --- */
+
+.menu {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.menu-enlace {
+  padding: 0.6rem 1.1rem;
+  font-family: var(--fuente-rotulo);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oro);
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.menu-enlace:hover,
+.menu-enlace:focus-visible {
+  color: var(--ciruela-profundo);
+  background: var(--rosa);
+  border-color: var(--rosa);
+}
+
+.cartelera {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.funcion {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.3rem;
+  text-decoration: none;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--magenta);
+  border-radius: 10px;
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.funcion:hover,
+.funcion:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--rosa);
+  background: var(--panel-hover);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.funcion:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.funcion-pelicula {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: var(--crema);
+}
+
+.funcion-meta {
+  font-family: var(--fuente-rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.funcion-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-top: 0.35rem;
+}
+
+.funcion-precio {
+  font-weight: 600;
+  color: var(--rosa);
+}
+
+.funcion-disponibles {
+  font-size: 0.85rem;
+  color: rgba(244, 232, 208, 0.75);
+}
+
+.funcion-agotada {
+  font-family: var(--fuente-rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+
+.compra-nota {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--oro);
+}
+
+.formulario-compra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+  font-family: var(--fuente-rotulo);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.campo input {
+  padding: 0.7rem 0.9rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  color: var(--crema);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo input:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(244, 184, 211, 0.18);
+}
+
+.boton {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--fuente-rotulo);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ciruela-profundo);
+  background: linear-gradient(90deg, var(--rosa), var(--magenta));
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(176, 33, 92, 0.35);
+}
+
+.boton:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+.mensaje-error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  color: var(--crema);
+  background: rgba(176, 33, 92, 0.28);
+  border: 1px solid var(--magenta);
+  border-radius: 8px;
+}
+
+.agotada-aviso {
+  font-family: var(--fuente-titulo);
+  font-style: italic;
+  color: var(--rosa);
+}
+
+.compra-simulada {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(244, 232, 208, 0.65);
+}
+
+.entrada {
+  text-align: center;
+}
+
+.entrada-codigo {
+  display: inline-block;
+  margin: 0 0 1.6rem;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--fuente-rotulo);
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  color: var(--oro);
+  background: var(--panel);
+  border: 1px dashed var(--rosa);
+  border-radius: 10px;
+}
+
+.entrada-ficha {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  text-align: left;
+}
+
+.entrada-dato {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.entrada-dato-etiqueta {
+  font-family: var(--fuente-rotulo);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--oro);
+  margin-bottom: 0.25rem;
+}
+
+.entrada-dato-valor {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--crema);
+}
