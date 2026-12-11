@@ -27,7 +27,9 @@ Luego abre <http://127.0.0.1:5000>.
 
 - `app.py` — aplicación Flask (rutas `/` y `/pelicula/<id>`).
 - `cineclub.py` — blueprint del Cine Club (pantallas web y `/api/*`).
+- `mcp_server.py` — servidor MCP local (stdio) con las tools del Cine Club.
 - `services/cineclub.py` — lógica compartida del Cine Club sobre JSON local.
+- `scripts/probar_mcp.py` — cliente de prueba por stdio.
 - `data/` — datos del catálogo en JSON: `peliculas`, `directores`, `festivales`
   y `cineclub_funciones`.
 - `templates/` — plantillas Jinja2: `lista.html`, `detalle.html` y las del
@@ -56,6 +58,42 @@ API JSON:
 
 Los errores usan una forma única:
 `{"error": {"codigo": "...", "campo": "...", "mensaje": "..."}}` con `400`, `404` o `409`.
+
+## Servidor MCP local
+
+El Cine Club también está expuesto por MCP (`stdio`), reutilizando el mismo servicio y
+el mismo JSON que la web.
+
+```powershell
+.\.venv\Scripts\python.exe mcp_server.py
+```
+
+Herramientas: `listar_funciones`, `consultar_disponibilidad`, `comprar_entrada` y
+`consultar_entrada`. Los errores de negocio (sin cupo, referencia duplicada, función
+inexistente) llegan al cliente como error de la tool, con su mensaje.
+
+Prueba de humo sin Node ni Claude Desktop (levanta el servidor, lista, compra y consulta
+sobre datos temporales):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\probar_mcp.py
+```
+
+Para conectarlo desde Claude Desktop, en `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "anima-cineclub": {
+      "command": "C:\\web\\anima\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\web\\anima\\mcp_server.py"]
+    }
+  }
+}
+```
+
+El servidor lee los datos de `data/`; para usar otra carpeta, define `ANIMA_DATA_DIR`.
+Los logs van a `stderr` para no romper el protocolo.
 
 ## Pruebas
 
