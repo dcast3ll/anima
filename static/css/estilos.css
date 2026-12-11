@@ -451,3 +451,25 @@ main {
   outline: 2px solid var(--rosa);
   outline-offset: 2px;
 }
+
+.orden {
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  color: var(--oro);
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  cursor: pointer;
+  color-scheme: dark;
+  transition: border-color 0.15s ease;
+}
+
+.orden:hover {
+  border-color: var(--rosa);
+}
+
+.orden:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
+}
