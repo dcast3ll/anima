@@ -28,6 +28,7 @@ Luego abre <http://127.0.0.1:5000>.
 - `app.py` — aplicación Flask (rutas `/` y `/pelicula/<id>`).
 - `cineclub.py` — blueprint del Cine Club (pantallas web y `/api/*`).
 - `mcp_server.py` — servidor MCP local (stdio) con las tools del Cine Club.
+- `opencode.json` — registra el servidor MCP para que OpenCode lo conecte.
 - `services/cineclub.py` — lógica compartida del Cine Club sobre JSON local.
 - `scripts/probar_mcp.py` — cliente de prueba por stdio.
 - `data/` — datos del catálogo en JSON: `peliculas`, `directores`, `festivales`
@@ -62,24 +63,42 @@ Los errores usan una forma única:
 ## Servidor MCP local
 
 El Cine Club también está expuesto por MCP (`stdio`), reutilizando el mismo servicio y
-el mismo JSON que la web.
+el mismo JSON que la web. Las herramientas son `listar_funciones`,
+`consultar_disponibilidad`, `comprar_entrada` y `consultar_entrada`; los errores de
+negocio (sin cupo, referencia duplicada, función inexistente) llegan al cliente como
+error de la tool, con su mensaje.
+
+El servidor se puede lanzar a mano (habla MCP por `stdin`/`stdout`, no es una web):
 
 ```powershell
 .\.venv\Scripts\python.exe mcp_server.py
 ```
 
-Herramientas: `listar_funciones`, `consultar_disponibilidad`, `comprar_entrada` y
-`consultar_entrada`. Los errores de negocio (sin cupo, referencia duplicada, función
-inexistente) llegan al cliente como error de la tool, con su mensaje.
+### Conectarlo a OpenCode
 
-Prueba de humo sin Node ni Claude Desktop (levanta el servidor, lista, compra y consulta
-sobre datos temporales):
+El repositorio incluye `opencode.json`, que registra el servidor para este proyecto con
+la ruta relativa al venv. Al abrir el proyecto, OpenCode lo conecta y expone las cuatro
+herramientas.
+
+Para registrarlo a mano en otro equipo:
+
+```powershell
+opencode mcp add anima-cineclub -- .venv\Scripts\python.exe mcp_server.py
+opencode mcp list
+```
+
+### Prueba de humo
+
+Sin Node ni clientes externos: levanta el servidor, lista funciones, compra una entrada
+y la consulta sobre datos temporales.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\probar_mcp.py
 ```
 
-Para conectarlo desde Claude Desktop, en `claude_desktop_config.json`:
+### Claude Desktop (alternativa)
+
+Si lo usas, en `claude_desktop_config.json`:
 
 ```json
 {
