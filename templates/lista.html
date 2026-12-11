@@ -28,11 +28,18 @@
         <input type="checkbox" id="solo-favoritas">
         <span class="toggle-favoritas-texto">♡ Solo favoritas</span>
       </label>
+      <select id="orden" class="orden" aria-label="Ordenar películas">
+        <option value="original">Orden original</option>
+        <option value="anio-desc">Año (más recientes)</option>
+        <option value="anio-asc">Año (más antiguas)</option>
+        <option value="titulo-asc">Título A-Z</option>
+        <option value="titulo-desc">Título Z-A</option>
+      </select>
     </div>
 
     <ul class="catalogo">
       {% for pelicula in peliculas %}
-      <li>
+      <li data-anio="{{ pelicula.año }}" data-titulo="{{ pelicula.titulo }}">
         <a class="pelicula" href="{{ url_for('detalle', id=loop.index0) }}">
           <span class="pelicula-titulo">{{ pelicula.titulo }}</span>
           <span class="pelicula-meta">{{ pelicula.año }} · {{ pelicula.director }}</span>
