@@ -1,4 +1,4 @@
-"""Tests de las pantallas web del Cine Club (Flask test_client)."""
+﻿"""Tests de las pantallas web del Cine Club (Flask test_client)."""
 
 import json
 import tempfile
@@ -13,7 +13,7 @@ FUNCIONES = [
         "id": 1,
         "pelicula": "Ocho y Medio",
         "sala": "Sala Lumière",
-        "fecha_hora": "2026-12-12T18:30:00",
+        "fecha_hora": "2026-12-12T18:30:00-04:00",
         "precio": 180.0,
         "capacidad": 3,
     },
@@ -21,7 +21,7 @@ FUNCIONES = [
         "id": 2,
         "pelicula": "El Padrino",
         "sala": "Sala Varda",
-        "fecha_hora": "2026-12-13T19:00:00",
+        "fecha_hora": "2026-12-13T19:00:00-04:00",
         "precio": 200.0,
         "capacidad": 60,
     },
@@ -32,7 +32,7 @@ COMPRA = {
     "cedula": "V-12345678",
     "telefono": "0414-1234567",
     "banco_origen": "Banesco",
-    "referencia": "REF-001",
+    "referencia": "REF001",
 }
 
 
@@ -85,20 +85,21 @@ class WebCineClubTests(unittest.TestCase):
     def test_compra_web_confirma_y_redirige(self):
         respuesta = self.comprar()
 
-        self.assertEqual(respuesta.status_code, 302)
-        self.assertIn("/cineclub/entrada/REF-001", respuesta.headers["Location"])
+        self.assertEqual(respuesta.status_code, 303)
+        self.assertIn("/cineclub/entrada/REF001", respuesta.headers["Location"])
 
         confirmacion = self.client.get(respuesta.headers["Location"])
         self.assertEqual(confirmacion.status_code, 200)
         pagina = confirmacion.get_data(as_text=True)
-        self.assertIn("REF-001", pagina)
+        self.assertIn("REF001", pagina)
         self.assertIn("Ocho y Medio", pagina)
         self.assertIn("confirmada", pagina.lower())
+        self.assertRegex(pagina, r"ANI-[A-HJ-NP-Z2-9]{5}")
 
     def test_compra_web_sin_cupo_vuelve_al_formulario(self):
         self.comprar(cantidad="1")
 
-        respuesta = self.comprar(cantidad="5", referencia="REF-002")
+        respuesta = self.comprar(cantidad="5", referencia="REF002")
 
         self.assertEqual(respuesta.status_code, 409)
         pagina = respuesta.get_data(as_text=True)
@@ -124,18 +125,24 @@ class WebCineClubTests(unittest.TestCase):
 
     def test_consulta_web_de_entrada(self):
         self.comprar()
-        referencia = self.client.get("/cineclub/entrada/REF-001")
+        referencia = self.client.get("/cineclub/entrada/REF001")
 
         self.assertEqual(referencia.status_code, 200)
         self.assertIn("360,00 Bs", referencia.get_data(as_text=True))
 
     def test_consulta_web_de_referencia_inexistente(self):
-        respuesta = self.client.get("/cineclub/entrada/REF-FANTASMA")
+        respuesta = self.client.get("/cineclub/entrada/FANTASMA")
 
         self.assertEqual(respuesta.status_code, 404)
 
     def test_la_home_enlaza_al_cine_club(self):
         respuesta = self.client.get("/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn('href="/cineclub"', respuesta.get_data(as_text=True))
+
+    def test_el_detalle_de_pelicula_enlaza_al_cine_club(self):
+        respuesta = self.client.get("/pelicula/0")
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn('href="/cineclub"', respuesta.get_data(as_text=True))

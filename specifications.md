@@ -51,14 +51,25 @@ Relaciones entre archivos:
 ```
 anima/
 ├── app.py
+├── cineclub.py
 ├── specifications.md
 ├── data/
 │   ├── peliculas.json
 │   ├── directores.json
-│   └── festivales.json
+│   ├── festivales.json
+│   └── cineclub_funciones.json
+├── services/
+│   └── cineclub.py
+├── tests/
+│   ├── test_cineclub_servicio.py
+│   ├── test_cineclub_api.py
+│   └── test_cineclub_web.py
 ├── templates/
 │   ├── lista.html
-│   └── detalle.html
+│   ├── detalle.html
+│   ├── cineclub_lista.html
+│   ├── cineclub_detalle.html
+│   └── cineclub_entrada.html
 └── static/
     ├── css/
     │   └── estilos.css
@@ -78,6 +89,40 @@ anima/
   5. Pull request
   6. Convención de ramas `main` / `develop` / `qa`
 
+## Cine Club (Fase 2a)
+
+Cartelera ficticia, compra simulada con Pago Móvil y control por cupos de sala.
+Sin login y sin pagos reales.
+
+**Datos** (`data/`, JSON local):
+
+- `cineclub_funciones.json` — `id`, `pelicula` (título exacto del catálogo), `sala`,
+  `fecha_hora` (ISO con offset `-04:00`), `precio` (Bs), `capacidad`.
+- `cineclub_entradas.json` — `id` (`ANI-XXXXX`, es el código visible), `funcion_id`,
+  `cantidad`, `cedula`, `telefono`, `banco_origen`, `referencia` (mayúsculas),
+  `total` (Bs, congelado al comprar), `estado` (`confirmada`), `creado_en`.
+  Es estado local y no va a Git.
+
+Disponibilidad = `capacidad - suma de cantidad` de las entradas confirmadas. Una función
+con `disponibles = 0` se marca `agotada`.
+
+**Validaciones (en el servicio, no en la plantilla):** cantidad entera 1–6; banco de la
+lista fija (Banesco, Mercantil, Provincial, Banco de Venezuela, BNC, Banplus,
+Bicentenario, Banco Exterior, Otro); referencia de 4 a 12 caracteres alfanuméricos,
+única; cupo suficiente; cédula y teléfono no vacíos.
+
+**API:** `/api/funciones`, `/api/funciones/<id>`, `/api/funciones/<id>/disponibilidad`,
+`POST /api/entradas` (responde `{entrada, funcion}`), `/api/entradas/<referencia>`.
+Errores: `{"error": {"codigo", "campo", "mensaje"}}` con `validacion` (400),
+`no_existe` (404), `sin_cupo` y `referencia_duplicada` (409).
+
+**Web:** `/cineclub` (cartelera), `/cineclub/funcion/<id>` (ficha y formulario),
+`POST /cineclub/funcion/<id>/comprar` (303 a la confirmación) y
+`/cineclub/entrada/<referencia>` (código, referencia y total).
+
+**Tests:** `tests/` con `unittest` y el `test_client` de Flask. Comando:
+`.\.venv\Scripts\python.exe -m unittest discover -s tests -t .`
+
 ## Fase 2 (funcional)
 
 - Arranca cuando David domine la progresión de Git.
@@ -89,4 +134,3 @@ anima/
 - Base de datos
 - Login / usuarios
 - Deploy
-- Tests automatizados

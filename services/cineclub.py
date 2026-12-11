@@ -6,7 +6,9 @@ las entradas se guardan con estado "confirmada".
 
 import json
 import os
+import re
 import secrets
+import threading
 import unicodedata
 from datetime import datetime
 from pathlib import Path
@@ -18,31 +20,56 @@ ARCHIVO_FUNCIONES = "cineclub_funciones.json"
 ARCHIVO_ENTRADAS = "cineclub_entradas.json"
 ESTADO_CONFIRMADA = "confirmada"
 
+CANTIDAD_MINIMA = 1
+CANTIDAD_MAXIMA = 6
+
+BANCOS = (
+    "Banesco",
+    "Mercantil",
+    "Provincial",
+    "Banco de Venezuela",
+    "BNC",
+    "Banplus",
+    "Bicentenario",
+    "Banco Exterior",
+    "Otro",
+)
+
+_REFERENCIA_VALIDA = re.compile(r"^[A-Z0-9]{4,12}$")
+_ALFABETO_CODIGO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+_LARGO_CODIGO = 5
+
 
 class ErrorCineClub(Exception):
-    """Error de negocio con su código HTTP asociado."""
+    """Error de negocio con código HTTP, código de error y campo afectado."""
 
     status = 400
+    codigo = "validacion"
 
-    def __init__(self, mensaje):
+    def __init__(self, mensaje, campo=None):
         super().__init__(mensaje)
         self.mensaje = mensaje
+        self.campo = campo
 
 
 class ErrorValidacion(ErrorCineClub):
     status = 400
+    codigo = "validacion"
 
 
 class NoEncontrado(ErrorCineClub):
     status = 404
+    codigo = "no_existe"
 
 
 class SinCupo(ErrorCineClub):
     status = 409
+    codigo = "sin_cupo"
 
 
 class ReferenciaDuplicada(ErrorCineClub):
     status = 409
+    codigo = "referencia_duplicada"
 
 
 def _normalizar(texto):
@@ -51,19 +78,39 @@ def _normalizar(texto):
     return "".join(c for c in descompuesto if not unicodedata.combining(c)).lower()
 
 
-def _entero(valor, mensaje):
+def _entero(valor, mensaje, campo):
     if valor is None or valor == "" or isinstance(valor, bool):
-        raise ErrorValidacion(mensaje)
+        raise ErrorValidacion(mensaje, campo)
     try:
         return int(str(valor).strip())
     except (TypeError, ValueError):
-        raise ErrorValidacion(mensaje) from None
+        raise ErrorValidacion(mensaje, campo) from None
 
 
-def _texto(valor, mensaje):
+def _texto(valor, mensaje, campo):
     texto = str(valor).strip() if valor is not None else ""
     if not texto:
-        raise ErrorValidacion(mensaje)
+        raise ErrorValidacion(mensaje, campo)
+    return texto
+
+
+def _banco(valor):
+    texto = _texto(valor, "El banco de origen es obligatorio.", "banco_origen")
+    for banco in BANCOS:
+        if banco.lower() == texto.lower():
+            return banco
+    raise ErrorValidacion("El banco de origen no es válido.", "banco_origen")
+
+
+def _referencia(valor):
+    texto = _texto(
+        valor, "La referencia de Pago Móvil es obligatoria.", "referencia"
+    ).upper()
+    if not _REFERENCIA_VALIDA.fullmatch(texto):
+        raise ErrorValidacion(
+            "La referencia debe tener entre 4 y 12 caracteres alfanuméricos.",
+            "referencia",
+        )
     return texto
 
 
@@ -72,6 +119,7 @@ class CineClub:
 
     def __init__(self, directorio=None):
         self.directorio = Path(directorio) if directorio else RUTA_DATOS
+        self._lock = threading.Lock()
 
     # --- Almacenamiento ---
 
@@ -106,10 +154,12 @@ class CineClub:
             if entrada["funcion_id"] == funcion["id"]
             and entrada.get("estado") == ESTADO_CONFIRMADA
         )
+        disponibles = max(funcion["capacidad"] - vendidas, 0)
         return {
             **funcion,
             "vendidas": vendidas,
-            "disponibles": max(funcion["capacidad"] - vendidas, 0),
+            "disponibles": disponibles,
+            "agotada": disponibles == 0,
         }
 
     def listar_funciones(self, pelicula=None, fecha=None):
@@ -125,30 +175,31 @@ class CineClub:
         return sorted(funciones, key=lambda f: f["fecha_hora"])
 
     def obtener_funcion(self, funcion_id):
-        numero = _entero(funcion_id, "La función es obligatoria.")
+        numero = _entero(funcion_id, "La función es obligatoria.", "funcion_id")
         for funcion in self._funciones():
             if funcion["id"] == numero:
                 return self._con_disponibles(funcion)
-        raise NoEncontrado("La función no existe.")
+        raise NoEncontrado("La función no existe.", "funcion_id")
 
     def disponibilidad(self, funcion_id):
         funcion = self.obtener_funcion(funcion_id)
         return {
-            "funcion_id": funcion["id"],
             "capacidad": funcion["capacidad"],
             "vendidas": funcion["vendidas"],
             "disponibles": funcion["disponibles"],
         }
 
     def consultar_entrada(self, referencia):
-        buscada = _texto(referencia, "La referencia es obligatoria.")
+        buscada = _texto(
+            referencia, "La referencia es obligatoria.", "referencia"
+        ).upper()
         for entrada in self._entradas():
             if entrada["referencia"] == buscada:
                 return {
                     "entrada": entrada,
                     "funcion": self.obtener_funcion(entrada["funcion_id"]),
                 }
-        raise NoEncontrado("No hay una compra con esa referencia.")
+        raise NoEncontrado("No hay una compra con esa referencia.", "referencia")
 
     # --- Compra simulada ---
 
@@ -161,57 +212,67 @@ class CineClub:
         banco_origen,
         referencia,
     ):
-        funcion = self.obtener_funcion(funcion_id)
+        with self._lock:
+            funcion = self.obtener_funcion(funcion_id)
 
-        cantidad = _entero(
-            cantidad, "La cantidad debe ser un número entero mayor o igual a 1."
-        )
-        if cantidad < 1:
-            raise ErrorValidacion(
-                "La cantidad debe ser un número entero mayor o igual a 1."
+            cantidad = _entero(
+                cantidad,
+                "La cantidad debe ser un entero entre 1 y 6.",
+                "cantidad",
             )
+            if not CANTIDAD_MINIMA <= cantidad <= CANTIDAD_MAXIMA:
+                raise ErrorValidacion(
+                    "La cantidad debe ser un entero entre 1 y 6.", "cantidad"
+                )
 
-        datos = {
-            "cedula": _texto(cedula, "La cédula es obligatoria."),
-            "telefono": _texto(telefono, "El teléfono es obligatorio."),
-            "banco_origen": _texto(
-                banco_origen, "El banco de origen es obligatorio."
-            ),
-            "referencia": _texto(
-                referencia, "La referencia de Pago Móvil es obligatoria."
-            ),
-        }
+            datos = {
+                "cedula": _texto(
+                    cedula, "La cédula es obligatoria.", "cedula"
+                ),
+                "telefono": _texto(
+                    telefono, "El teléfono es obligatorio.", "telefono"
+                ),
+                "banco_origen": _banco(banco_origen),
+                "referencia": _referencia(referencia),
+            }
 
-        entradas = self._entradas()
-        if any(entrada["referencia"] == datos["referencia"] for entrada in entradas):
-            raise ReferenciaDuplicada(
-                "La referencia ya fue usada en otra compra."
-            )
+            entradas = self._entradas()
+            if any(
+                entrada["referencia"] == datos["referencia"] for entrada in entradas
+            ):
+                raise ReferenciaDuplicada(
+                    "La referencia ya fue usada en otra compra.", "referencia"
+                )
 
-        disponibles = self._con_disponibles(funcion, entradas)["disponibles"]
-        if cantidad > disponibles:
-            raise SinCupo(
-                f"No hay cupo suficiente: quedan {disponibles} entradas "
-                f"disponibles para esta función."
-            )
+            disponibles = self._con_disponibles(funcion, entradas)["disponibles"]
+            if cantidad > disponibles:
+                raise SinCupo(
+                    f"No hay cupo suficiente: quedan {disponibles} entradas "
+                    f"disponibles para esta función.",
+                    "cantidad",
+                )
 
-        entrada = {
-            "id": self._nuevo_id(entradas),
-            "funcion_id": funcion["id"],
-            "cantidad": cantidad,
-            **datos,
-            "estado": ESTADO_CONFIRMADA,
-            "creado_en": datetime.now().isoformat(timespec="seconds"),
-        }
-        entradas.append(entrada)
-        self._escribir(ARCHIVO_ENTRADAS, entradas)
-        return entrada
+            entrada = {
+                "id": self._nuevo_codigo(entradas),
+                "funcion_id": funcion["id"],
+                "cantidad": cantidad,
+                **datos,
+                "total": round(cantidad * funcion["precio"], 2),
+                "estado": ESTADO_CONFIRMADA,
+                "creado_en": datetime.now().astimezone().isoformat(timespec="seconds"),
+            }
+            entradas.append(entrada)
+            self._escribir(ARCHIVO_ENTRADAS, entradas)
+            return entrada
 
     @staticmethod
-    def _nuevo_id(entradas):
+    def _nuevo_codigo(entradas):
         usados = {entrada["id"] for entrada in entradas}
         while True:
-            codigo = secrets.token_hex(3).upper()
+            sufijo = "".join(
+                secrets.choice(_ALFABETO_CODIGO) for _ in range(_LARGO_CODIGO)
+            )
+            codigo = f"ANI-{sufijo}"
             if codigo not in usados:
                 return codigo
 
