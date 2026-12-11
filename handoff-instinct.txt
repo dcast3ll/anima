@@ -198,3 +198,68 @@ PRÓXIMO (dónde vamos)
 - Fase 2 abierta: más features y, más adelante, MCP/RAG.
 
 NOTA: mismo contrato didáctico -> David ejecuta los comandos de Git; la IA guía.
+
+===========================================================
+ACTUALIZACIÓN — Sesión 6 (Cine Club v2 + MCP + Git automático)
+===========================================================
+
+HECHO
+- Fase 2a realineada a un contrato simple, acordado con David (el plan afinado
+  era correcto pero demasiado grande para el objetivo real: aprender MCP).
+  * `services/cineclub.py`: `total` congelado al comprar, código `ANI-XXXXX`,
+    `agotada`, cantidad 1–6, banco de la lista, referencia 4–12 alfanumérica
+    única, `threading.Lock` en la compra.
+  * API con errores estructurados: `{"error": {"codigo","campo","mensaje"}}`.
+  * Semilla: 7 funciones, 3 salas, 4 películas, una función con capacidad 2.
+  * Se descartó: filtro de funciones pasadas, agrupar por día, sinopsis en la
+    ficha, CSS aparte, capa `almacen`, pytest, ids tipo `F-001`.
+- Fix visual (v0.2.1): los 5 inputs del formulario se solapaban en escritorio
+  (`min-width: auto` de los grid items). Fix: `width: 100%; min-width: 0`.
+  Además, el título cambia a "Función agotada" cuando no hay cupo.
+- Fase 2b: MCP local por `stdio`.
+  * `mcp_server.py` con `MCPServer` (SDK mcp 2.x; `FastMCP` ya no existe).
+  * Cuatro tools: listar_funciones, consultar_disponibilidad, comprar_entrada,
+    consultar_entrada. Errores de negocio como `ToolError`.
+  * `scripts/probar_mcp.py`: cliente de humo por stdio con datos temporales.
+  * `opencode.json` commiteado: OpenCode conecta el servidor solo.
+  * Claude no es opción en Venezuela; OpenCode es el cliente MCP principal.
+- COMPRA REAL POR MCP, DESDE UNA SESIÓN LIMPIA DE OPENCODE (distinta a la del
+  agente): función 6 (El Padrino, Sala Méliès), 3 entradas, Mercantil,
+  referencia `54555610`, código `ANI-2GTRA`, 450 Bs. La sala bajó de 45 a 42.
+  Verificado después con `consultar_entrada` y por la API de la web: mismo JSON,
+  mismas reglas. También hay una compra de prueba del agente (`MCPDEMO1`,
+  `ANI-KE4K6`, 1 entrada en la función 1).
+- Tests: 52 en verde (19 servicio, 15 API, 11 web, 7 MCP en memoria). Sin
+  dependencias nuevas salvo `mcp==2.3.0`.
+- Docs: `specifications.md` con sección Cine Club; README con API, MCP y cómo
+  conectarlo desde OpenCode.
+
+GIT (AUTOMÁTICO DESDE ESTA SESIÓN)
+- `gh` instalado y autenticado (device flow). La IA ejecuta ramas, commits,
+  push, PR y merge.
+- PRs mergeados: #10 (Cine Club v2), #11 (fix formulario), #12 (MCP local),
+  #13 (docs OpenCode).
+- Tags: `v0.2.0`, `v0.2.1`, `v0.3.0`.
+- Ramas de trabajo borradas tras cada merge; el flujo sigue siendo
+  feature -> develop -> merge --no-ff -> qa -> PR a main.
+- main protegida: PR obligatorio, 0 aprobaciones, sin force push. El candado
+  se queda.
+
+ESTADO ACTUAL
+- main = 4f8116f (PR #13), qa = 779430a, develop = 2092169.
+- App en v0.3.0. 52 tests verdes. MCP local conectado y probado.
+- Datos locales: `data/cineclub_entradas.json` (compras, fuera de Git).
+- Sin commitear a propósito: `odd/` (apuntes de agentes), `.atl/` y dos `.txt`
+  de plan en `docs/`.
+
+PRÓXIMO (dónde vamos)
+- Fase 2c diferida por decisión de David: instalar Supabase le resulta tedioso.
+  Orden propuesto: Supabase -> deploy en VPS con Caddy -> MCP remoto.
+- Decisiones antes de tocar código: Supabase cloud o Postgres propio, VPS y
+  dominio, auth del MCP remoto (token u OAuth), y privacidad de la consulta
+  por `referencia` sin login.
+- No instalar nada hasta acordar el primer punto. Nota local:
+  `odd/tasks/cineclub-fase-2c.md`.
+
+NOTA: el contrato didáctico de Git terminó. David delegó el flujo completo en
+la IA; se mantiene el candado de `main` como garantía, no como permiso.
