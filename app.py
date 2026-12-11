@@ -5,6 +5,7 @@ from flask import Flask, abort, render_template
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+VERSION_FILE = BASE_DIR / "VERSION"
 
 app = Flask(__name__)
 
@@ -12,6 +13,18 @@ app = Flask(__name__)
 def cargar_json(nombre):
     with (DATA_DIR / nombre).open(encoding="utf-8") as archivo:
         return json.load(archivo)
+
+
+def leer_version():
+    try:
+        return VERSION_FILE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return ""
+
+
+@app.context_processor
+def inyectar_version():
+    return {"version": leer_version()}
 
 
 @app.route("/")
