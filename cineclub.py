@@ -121,7 +121,9 @@ def comprar(funcion_id):
             error.status,
         )
 
-    return redirect(url_for("cineclub.entrada", referencia=entrada["referencia"]))
+    return redirect(
+        url_for("cineclub.entrada", referencia=entrada["referencia"]), code=303
+    )
 
 
 @bp.get("/cineclub/entrada/<referencia>")

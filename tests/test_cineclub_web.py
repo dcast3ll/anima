@@ -85,7 +85,7 @@ class WebCineClubTests(unittest.TestCase):
     def test_compra_web_confirma_y_redirige(self):
         respuesta = self.comprar()
 
-        self.assertEqual(respuesta.status_code, 302)
+        self.assertEqual(respuesta.status_code, 303)
         self.assertIn("/cineclub/entrada/REF001", respuesta.headers["Location"])
 
         confirmacion = self.client.get(respuesta.headers["Location"])
@@ -94,6 +94,7 @@ class WebCineClubTests(unittest.TestCase):
         self.assertIn("REF001", pagina)
         self.assertIn("Ocho y Medio", pagina)
         self.assertIn("confirmada", pagina.lower())
+        self.assertRegex(pagina, r"ANI-[A-HJ-NP-Z2-9]{5}")
 
     def test_compra_web_sin_cupo_vuelve_al_formulario(self):
         self.comprar(cantidad="1")
@@ -136,6 +137,12 @@ class WebCineClubTests(unittest.TestCase):
 
     def test_la_home_enlaza_al_cine_club(self):
         respuesta = self.client.get("/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn('href="/cineclub"', respuesta.get_data(as_text=True))
+
+    def test_el_detalle_de_pelicula_enlaza_al_cine_club(self):
+        respuesta = self.client.get("/pelicula/0")
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn('href="/cineclub"', respuesta.get_data(as_text=True))
